@@ -1,0 +1,12 @@
+
+machine Elevator
+states:
+    Idle      actions: { entry: "Close doors" },
+    Moving    actions: { entry: "Start motor", exit: "Stop motor" },
+    DoorsOpen actions: { entry: "Open doors",  exit: "Close doors" }
+transitions:
+    Idle      -> Moving    on call_floor,
+    Moving    -> DoorsOpen on arrive,
+    DoorsOpen -> Idle      on timeout,
+    DoorsOpen -> Moving    on call_floor
+initial: Idle
